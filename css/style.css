@@ -1,0 +1,179 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Lucida Grande", "Lucida Sans", "Lucida Sans Unicode", Arial, Helvetica, sans-serif;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+a:focus-visible {
+  outline: 2px solid #0000ee;
+  outline-offset: 2px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.bar {
+  background: #99ccff;
+  padding: 0.35em 0;
+}
+
+.bar nav a {
+  margin-right: 1.15em;
+}
+
+.bar nav a:last-child {
+  margin-right: 0;
+}
+
+footer.bar p {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.inner,
+main {
+  max-width: 48em;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25em;
+  padding-right: 1.25em;
+}
+
+main {
+  padding-top: 0.9em;
+  padding-bottom: 2.4em;
+}
+
+h1 {
+  margin: 0.15em 0 0.15em;
+  color: #0033cc;
+  font-size: 2.15em;
+  font-weight: bold;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.subline {
+  margin: 0 0 1.15em;
+  color: #000;
+}
+
+h2 {
+  margin: 1.4em 0 0.4em;
+  font-size: 1.15em;
+  font-weight: bold;
+  color: #000;
+}
+
+p {
+  margin: 0.7em 0;
+}
+
+figure {
+  margin: 1.1em 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.35em;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+figure.portrait img {
+  max-width: min(100%, 28em);
+}
+
+.photo-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 1.25em;
+  margin: 1.1em 0;
+  align-items: flex-start;
+}
+
+.photo-pair figure {
+  flex: 1 1 16em;
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-pair img {
+  width: 100%;
+  height: auto;
+}
+
+.links-row {
+  margin: 0.4em 0 1em;
+}
+
+.signoff {
+  margin-top: 1.8em;
+}
+
+.signoff p {
+  margin: 0.55em 0;
+}
+
+.project-list {
+  margin: 0.3em 0 0;
+  padding-left: 1.3em;
+}
+
+.project-list li {
+  margin: 0.45em 0;
+}
+
+@media (max-width: 40em) {
+  body {
+    font-size: 1.05em;
+  }
+
+  .inner,
+  main {
+    padding-left: 0.9em;
+    padding-right: 0.9em;
+  }
+
+  h1 {
+    font-size: 1.9em;
+  }
+
+  .photo-pair {
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .photo-pair figure {
+    flex-basis: auto;
+  }
+}
