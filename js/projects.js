@@ -7,11 +7,16 @@ function loadProjects(listEl, jsonUrl) {
       return res.json();
     })
     .then(function (data) {
-      var projects = (data && data.projects) || [];
-      if (!projects.length) {
-        listEl.textContent = "No projects listed yet.";
-        return;
-      }
+      var projects = data && data.projects;
+      if (!Array.isArray(projects) || !projects.length || !projects.every(function (p) {
+        return p && typeof p === "object" &&
+          ((typeof p.title === "string" && p.title.trim()) ||
+           (typeof p.slug === "string" && p.slug.trim())) &&
+          ["title", "slug", "page", "url", "description"].every(function (key) {
+            return p[key] == null || typeof p[key] === "string";
+          }) &&
+          (p.external == null || typeof p.external === "boolean");
+      })) return;
 
       var ul = document.createElement("ul");
       ul.className = "project-list";
@@ -44,6 +49,6 @@ function loadProjects(listEl, jsonUrl) {
       listEl.replaceChildren(ul);
     })
     .catch(function () {
-      listEl.textContent = "Could not load the project list.";
+      // Keep the HTML list if the feed cannot be loaded.
     });
 }
